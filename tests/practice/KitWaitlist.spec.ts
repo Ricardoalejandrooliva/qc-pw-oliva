@@ -69,6 +69,13 @@ test.describe(
   "Kit Workshop - Waitlist",
   { tag: ["@waitlist", "@practice"] },
   () => {
+    // Cloudflare responde 403 con un desafío anti-bots a las IPs de GitHub Actions,
+    // así que el formulario nunca carga en CI. En local corren normalmente.
+    test.skip(
+      !!process.env.CI,
+      "Cloudflare bloquea las IPs de GitHub Actions con un desafío anti-bots",
+    );
+
     for (const scenario of loadWaitlistScenarios()) {
       test(
         `envía la solicitud de inscripción (${scenario.scenario})`,
